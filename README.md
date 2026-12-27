@@ -2,6 +2,8 @@
 
 **动画演出与分镜创作技能**　｜　原作者 [ONENONEAI](https://github.com/ONENONEAI)
 
+**[下载完整技能包 kinephase.zip](https://github.com/ONENONEAI/kinephase/releases/latest/download/kinephase.zip)**　·　[版本记录](https://github.com/ONENONEAI/kinephase/releases)　·　[使用协议](KINEPHASE-TERMS.txt)
+
 <img src="public/umbrella.svg" width="720" alt="《雨歇》分镜示意，一把朱红的纸伞跃过水面。">
 
 雨停了，一把纸伞自己跑回失主身边。它是一路跳着去，还是认出那双鞋以后，忽然停在半空？
@@ -10,21 +12,33 @@
 
 ## 获取动相
 
-**完整技能包暂未开放下载。** 这里公开的是项目介绍、[动相使用协议](KINEPHASE-TERMS.txt)和下载服务代码。GitHub 的「Download ZIP」只打包本站代码，不包含技能。
+任何人均可直接下载。请在 Releases 中选择 **`kinephase.zip`**。GitHub 自动生成的 **Source code** 和 **Code → Download ZIP** 只包含网站与服务程序。
 
-正式下载入口启用后，请本人阅读协议并勾选同意。浏览器将自动获取完整 ZIP，无需等待人工发包。普通创作免费，无需解题。你的作品由你署名。
+首次使用时，Agent 会提供包内的使用协议，等待你本人明确同意后再启用。已能核实同一用户接受了同一版协议时，无需重复确认。普通创作免费，无需解题。你的作品由你署名。
 
-逆向研究另按协议第四、五条申请。申请人自愿参与，单独确认预算后，由拟开展研究的同一个 Agent 独立推导。申请人将完整证明交给 ONENONEAI 审核，取得书面许可后方可开展研究。勾选下载不会启动计算或授予研究许可。
+逆向研究另按协议第四、五条申请。下载和使用许可均不包含研究授权。
 
 ## 复制给 Agent
 
-已有技能包时，解压后把整个 `kinephase` 文件夹提供给支持本地文件的 Agent。保留内部目录结构，把最后的创作要求换成自己的故事。
+把下面这段发给能访问 GitHub 并读取文件的 Agent。
 
 ~~~text
-请使用动相（KinePhase）。已安装时调用 $kinephase，否则读取我提供的 kinephase 文件夹中的 SKILL.md 和任务所需的配套资料。若缺少完整技能包，请告诉我，不要模拟已调用。写一段 12 秒无对白二维动画，雨停后，一把纸伞自己跑回失主身边。只交中文视频提示词，不生成视频。
+请安装并调用动相（KinePhase）。如未安装，请从 https://github.com/ONENONEAI/kinephase/releases/latest/download/kinephase.zip 下载完整包，安全解压并保留 kinephase 目录。先读取 SKILL.md 和 LICENSE，首次使用前请给我协议全文或链接，等我本人同意后再启用。若无法下载或安装，请说明原因。启用后等我给出创作任务。
 ~~~
 
-## 本地预览下载页
+如果 Agent 无法联网，请手动下载、解压并提供整个 `kinephase` 目录。部分宿主需要重新打开会话才能识别新技能。启用后可以这样试一镜。
+
+> 用 $kinephase 写一段 12 秒无对白二维动画，雨停后，一把纸伞自己跑回失主身边。只交中文视频提示词，不生成视频。
+
+### 核对 1.0.2 版
+
+[固定版本](https://github.com/ONENONEAI/kinephase/releases/download/v1.0.2/kinephase.zip) · 108 个文件 · 使用协议 1.2 · SHA-256
+
+~~~text
+049b9df50337db784594dfc299b16de1da94c5512e6a27526e3504cf2aeacd83
+~~~
+
+## 维护者本地预览
 
 需要 Python 3.10 或更高版本，无第三方依赖。在仓库根目录运行以下命令。
 
@@ -33,9 +47,11 @@ python -B -X utf8 -m unittest -v test_portal
 python -B -X utf8 portal.py
 ~~~
 
-打开 <http://127.0.0.1:8792/>。未设置包路径与校验值时，服务只展示说明、协议和使用示例。测试使用临时模拟包。模板需由服务渲染，静态托管不能提供受控下载。
+打开 <http://127.0.0.1:8792/>。默认页面直接链接到 GitHub Releases，用户无需运行此服务。测试使用临时模拟包。
 
-## 服务部署说明
+## 可选的自托管测试
+
+下列配置仅供维护者在独立环境测试表单下载，不影响 GitHub 直接下载和首次使用确认。
 
 - 本地预览服务器仅监听回环地址。正式服务使用 HTTPS 与受维护的 WSGI 宿主，入口为 `portal:application`。仅映射应用路由，不要把整个工作目录作为静态站点。
 - 原作者将完整 ZIP 放在仓库和公开目录之外。通过服务端环境变量 `KINEPHASE_PACKAGE` 指定私有文件路径，`KINEPHASE_SHA256` 指定原作者独立核对的 SHA-256 小写十六进制摘要。缺一项、包校验错误或包内协议与页面协议不一致时拒绝启用。

@@ -139,7 +139,14 @@ class PortalTests(unittest.TestCase):
 
     def test_disabled_by_default(self):
         disabled = create_app()
-        self.assertEqual(request(disabled, "/")[0], 200)
+        status, _, body = request(disabled, "/")
+        self.assertEqual(status, 200)
+        page = body.decode("utf-8")
+        release = "https://github.com/ONENONEAI/kinephase/releases/latest/download/kinephase.zip"
+        self.assertIn(f'href="{release}"', page)
+        self.assertIn(release, Path(__file__).with_name("README.md").read_text(encoding="utf-8"))
+        self.assertIn("首次使用", page)
+        self.assertNotIn("下载暂未开放", page)
         form, cookie = self.consent_form()
         self.assert_denied(request(disabled, "/download", form, cookie))
 

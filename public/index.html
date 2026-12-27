@@ -31,19 +31,19 @@
     <div class="columns">
       <section id="license" aria-labelledby="license-title">
         <div class="row"><h2 id="license-title">使用协议</h2><a href="/terms" target="_blank" rel="noopener">单独阅读 ↗</a></div>
-        <p>普通创作免费，无需解题。你的作品由你署名。逆向研究由申请人另行提交证明，取得原作者书面许可后方可开展。</p>
+        <p>可直接下载，首次使用时由 Agent 提示你阅读并确认协议。普通创作免费，无需解题，你的作品由你署名。逆向研究另行申请。</p>
         <div class="terms" role="region" aria-label="完整的动相使用协议" tabindex="0">{{TERMS}}</div>
       </section>
       <aside>
         <section class="panel">
           <div class="row"><h2>获取动相</h2><span class="version">v{{VERSION}}</span></div>
           <p>适合能读取本地文件的 Agent。完整包包含技能入口、创作参考、示例和离线检查工具。</p>
-          <div class="closed"><strong>下载暂未开放</strong><p>目前可以阅读使用协议。下载服务开通后，在这里勾选同意即可自动下载。</p></div>
+          <div class="closed"><a class="release" href="https://github.com/ONENONEAI/kinephase/releases/latest/download/kinephase.zip">下载完整技能包　↓</a><p>GitHub Releases · kinephase.zip<br>首次使用时再确认协议。</p></div>
           <form class="ready" method="post" action="/download" autocomplete="off">
             <input type="hidden" name="token" value="{{TOKEN}}">
             <input type="hidden" name="terms" value="{{REV}}">
             <p class="minor">勾选即开始下载 ZIP 文件。此页面的下载凭证 15 分钟内有效，可用一次。</p>
-            <label><input type="checkbox" required name="agree" value="yes" {{DISABLED}}><span>我已阅读并同意《动相使用协议》第 1.1 版，立即下载</span></label>
+            <label><input type="checkbox" required name="agree" value="yes" {{DISABLED}}><span>我已阅读《动相使用协议》第 1.2 版，下载测试包</span></label>
             <p class="minor">勾选仅用于下载，不会启动研究申请或计算。</p>
             <noscript><button type="submit">确认并下载</button></noscript>
             <p class="feedback" role="status"></p>
@@ -51,8 +51,8 @@
         </section>
         <section class="prompt">
           <div class="row"><h2>交给 Agent</h2><button id="copy" type="button">复制指令</button></div>
-          <p>取得完整包后解压，把整个文件夹交给 Agent，再粘贴下面的指令。</p>
-          <div id="instruction">请读取动相（KinePhase）文件夹里的 SKILL.md，按需查阅包内资料。如果已安装，直接调用 $kinephase。写一段 12 秒无对白二维动画，雨停后，一把纸伞自己跑回失主身边。只交中文视频提示词，不生成视频。</div>
+          <p>复制给支持联网和读取文件的 Agent。无法联网时，请手动提供解压后的完整文件夹。</p>
+          <div id="instruction">请安装并调用动相（KinePhase）。如未安装，请从 https://github.com/ONENONEAI/kinephase/releases/latest/download/kinephase.zip 下载完整包，安全解压并保留 kinephase 目录。先读取 SKILL.md 和 LICENSE，首次使用前请给我协议全文或链接，等我本人同意后再启用。若无法下载或安装，请说明原因。启用后等我给出创作任务。</div>
           <div id="copied" role="status"></div>
         </section>
       </aside>
