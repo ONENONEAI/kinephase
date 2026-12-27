@@ -31,19 +31,20 @@
     <div class="columns">
       <section id="license" aria-labelledby="license-title">
         <div class="row"><h2 id="license-title">使用协议</h2><a href="/terms" target="_blank" rel="noopener">单独阅读 ↗</a></div>
-        <p>普通创作免费，无需解题。动相保留原作者署名，你的作品由你署名。逆向研究另行申请。</p>
+        <p>普通创作免费，无需解题。你的作品由你署名。逆向研究由申请人另行提交证明，取得原作者书面许可后方可开展。</p>
         <div class="terms" role="region" aria-label="完整的动相使用协议" tabindex="0">{{TERMS}}</div>
       </section>
       <aside>
         <section class="panel">
-          <div class="row"><h2>获取动相</h2><span class="version">v1.0.0</span></div>
+          <div class="row"><h2>获取动相</h2><span class="version">v{{VERSION}}</span></div>
           <p>适合能读取本地文件的 Agent。完整包包含技能入口、创作参考、示例和离线检查工具。</p>
           <div class="closed"><strong>下载暂未开放</strong><p>目前可以阅读使用协议。下载服务开通后，在这里勾选同意即可自动下载。</p></div>
           <form class="ready" method="post" action="/download" autocomplete="off">
             <input type="hidden" name="token" value="{{TOKEN}}">
             <input type="hidden" name="terms" value="{{REV}}">
             <p class="minor">勾选即开始下载 ZIP 文件。此页面的下载凭证 15 分钟内有效，可用一次。</p>
-            <label><input type="checkbox" required name="agree" value="yes" {{DISABLED}}><span>我已阅读并同意《动相使用协议》第 1.0 版，立即下载</span></label>
+            <label><input type="checkbox" required name="agree" value="yes" {{DISABLED}}><span>我已阅读并同意《动相使用协议》第 1.1 版，立即下载</span></label>
+            <p class="minor">勾选仅用于下载，不会启动研究申请或计算。</p>
             <noscript><button type="submit">确认并下载</button></noscript>
             <p class="feedback" role="status"></p>
           </form>

@@ -13,7 +13,11 @@ from urllib.parse import urlencode
 from wsgiref.headers import Headers
 from wsgiref.util import setup_testing_defaults
 
-from portal import create_app
+from portal import VERSION, create_app
+
+
+def skill_header(version):
+    return f'---\nname: kinephase\nmetadata:\n  version: "{version}"\n---\n'
 
 
 class HiddenFields(HTMLParser):
@@ -66,7 +70,7 @@ class PortalTests(unittest.TestCase):
         self.package = Path(tmp.name) / "kinephase.zip"
         terms = Path(__file__).with_name("KINEPHASE-TERMS.txt").read_bytes()
         with zipfile.ZipFile(self.package, "w") as archive:
-            archive.writestr("kinephase/SKILL.md", "---\nname: kinephase\n---\n")
+            archive.writestr("kinephase/SKILL.md", skill_header(VERSION))
             archive.writestr("kinephase/LICENSE", terms)
         self.data = self.package.read_bytes()
         self.digest = hashlib.sha256(self.data).hexdigest()
@@ -78,6 +82,10 @@ class PortalTests(unittest.TestCase):
         parser = HiddenFields()
         parser.feed(page.decode("utf-8"))
         parser.close()
+        self.assertIn(f"v{VERSION}", page.decode("utf-8"))
+        terms = request(self.app, "/terms")[2]
+        self.assertIn(terms.decode("utf-8").splitlines()[1], page.decode("utf-8").split("<label>")[1])
+        self.assertEqual(parser.fields["terms"], hashlib.sha256(terms).hexdigest())
         for name in ("token", "terms"):
             self.assertTrue(parser.fields.get(name))
         cookies = SimpleCookie()
@@ -97,6 +105,7 @@ class PortalTests(unittest.TestCase):
         self.assertEqual(data, self.data)
         self.assertIn("no-store", headers["Cache-Control"])
         self.assertIn("attachment", headers["Content-Disposition"])
+        self.assertIn(f"kinephase-{VERSION}.zip", headers["Content-Disposition"])
         self.assert_denied(request(self.app, "/download", form, cookie))
 
     def test_expiration(self):
@@ -142,10 +151,18 @@ class PortalTests(unittest.TestCase):
 
     def test_terms_must_match_even_when_digest_is_valid(self):
         with zipfile.ZipFile(self.package, "w") as z:
-            z.writestr("kinephase/SKILL.md", "---\nname: kinephase\n---\n")
+            z.writestr("kinephase/SKILL.md", skill_header(VERSION))
             z.writestr("kinephase/LICENSE", "other terms")
         digest = hashlib.sha256(self.package.read_bytes()).hexdigest()
         with self.assertRaisesRegex(ValueError, "identical terms"):
+            create_app(self.package, digest)
+
+    def test_other_skill_version_with_current_terms_is_rejected(self):
+        with zipfile.ZipFile(self.package, "w") as z:
+            z.writestr("kinephase/SKILL.md", skill_header("0.0.0") + skill_header(VERSION))
+            z.writestr("kinephase/LICENSE", request(self.app, "/terms")[2])
+        digest = hashlib.sha256(self.package.read_bytes()).hexdigest()
+        with self.assertRaisesRegex(ValueError, "Wrong skill version"):
             create_app(self.package, digest)
 
 

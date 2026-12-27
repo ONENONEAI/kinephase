@@ -17,6 +17,7 @@ from urllib.parse import parse_qs
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "public"
+VERSION = "1.0.1"
 TERMS = (ROOT / "KINEPHASE-TERMS.txt").read_bytes()
 REV = hashlib.sha256(TERMS).hexdigest()
 TTL = 900
@@ -51,8 +52,14 @@ def verified_package(package, sha256):
                 raise ValueError("Invalid package layout.")
             if z.read("kinephase/LICENSE") != TERMS:
                 raise ValueError("The package and page must carry identical terms.")
-            if b"name: kinephase" not in z.read("kinephase/SKILL.md").splitlines():
+            header = z.read("kinephase/SKILL.md").decode("utf-8-sig").splitlines()
+            if not header or header[0] != "---" or "---" not in header[1:]:
+                raise ValueError("Missing skill metadata.")
+            metadata = header[1:header.index("---", 1)]
+            if "name: kinephase" not in metadata:
                 raise ValueError("Wrong package.")
+            if f'  version: "{VERSION}"' not in metadata:
+                raise ValueError("Wrong skill version.")
     except (KeyError, zipfile.BadZipFile, RuntimeError) as exc:
         raise ValueError("Invalid skill ZIP.") from exc
     return data
@@ -102,6 +109,7 @@ def create_app(package=None, sha256=None):
                     pending[sid] = (now + TTL, token)
                 extra.append(cookie(sid, TTL))
             page = (PAGE.replace("{{STATE}}", "closed" if data is None else "ready")
+                    .replace("{{VERSION}}", VERSION)
                     .replace("{{DISABLED}}", "disabled" if data is None else "")
                     .replace("{{TOKEN}}", token).replace("{{REV}}", REV)
                     .replace("{{TERMS}}", html.escape(TERMS.decode("utf-8"))))
@@ -141,7 +149,7 @@ def create_app(package=None, sha256=None):
             del pending[sid]
         logging.getLogger("kinephase").info("accepted terms=%s package=%s", REV, sha256)
         return respond(200, data, "application/zip", [
-            ("Content-Disposition", 'attachment; filename="kinephase-1.0.0.zip"'),
+            ("Content-Disposition", f'attachment; filename="kinephase-{VERSION}.zip"'),
             cookie("", 0),
         ])
 
