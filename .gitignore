@@ -1,0 +1,13 @@
+*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/KINEPHASE-TERMS.txt
+!/README.md
+!/portal.py
+!/test_portal.py
+!/public/
+!/public/index.html
+!/public/site.css
+!/public/portal.js
+!/public/umbrella.svg

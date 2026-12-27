@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="动相 KinePhase，由 ONENONEAI 创作的中文动画演出与分镜技能。">
+  <title>动相 · KinePhase</title>
+  <link rel="icon" href="/umbrella.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/portal.js" defer></script>
+</head>
+<body data-state="{{STATE}}">
+  <header class="wrap">
+    <a class="logo" href="/" aria-label="动相首页"><span class="mark" aria-hidden="true">相</span>KinePhase</a>
+    <nav><a href="#license">使用协议</a><a href="https://github.com/ONENONEAI/kinephase">GitHub ↗</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">ANIMATION DIRECTION　 /　 01</div>
+        <h1>动相</h1>
+        <h2>动画演出与分镜创作技能</h2>
+        <p>手指松开前，哪一根还在用力？<br>人转过身，衣角什么时候才跟上？</p>
+        <p>给动相一个念头、一场戏，或一对首尾帧。用中文把人物的选择写成动作、镜头和声音，交给你选的视频模型。</p>
+      </div>
+      <figure>
+        <img width="960" height="610" src="/umbrella.svg" alt="雨巷屋檐下，一把朱红纸伞跃过水面，身后留下一串涟漪。">
+        <figcaption><span>《雨歇》　纸伞独自跑回失主身边</span><span>12″　/　无对白</span></figcaption>
+      </figure>
+    </section>
+    <div class="columns">
+      <section id="license" aria-labelledby="license-title">
+        <div class="row"><h2 id="license-title">使用协议</h2><a href="/terms" target="_blank" rel="noopener">单独阅读 ↗</a></div>
+        <p>普通创作免费，无需解题。动相保留原作者署名，你的作品由你署名。逆向研究另行申请。</p>
+        <div class="terms" role="region" aria-label="完整的动相使用协议" tabindex="0">{{TERMS}}</div>
+      </section>
+      <aside>
+        <section class="panel">
+          <div class="row"><h2>获取动相</h2><span class="version">v1.0.0</span></div>
+          <p>适合能读取本地文件的 Agent。完整包包含技能入口、创作参考、示例和离线检查工具。</p>
+          <div class="closed"><strong>下载暂未开放</strong><p>目前可以阅读使用协议。下载服务开通后，在这里勾选同意即可自动下载。</p></div>
+          <form class="ready" method="post" action="/download" autocomplete="off">
+            <input type="hidden" name="token" value="{{TOKEN}}">
+            <input type="hidden" name="terms" value="{{REV}}">
+            <p class="minor">勾选即开始下载 ZIP 文件。此页面的下载凭证 15 分钟内有效，可用一次。</p>
+            <label><input type="checkbox" required name="agree" value="yes" {{DISABLED}}><span>我已阅读并同意《动相使用协议》第 1.0 版，立即下载</span></label>
+            <noscript><button type="submit">确认并下载</button></noscript>
+            <p class="feedback" role="status"></p>
+          </form>
+        </section>
+        <section class="prompt">
+          <div class="row"><h2>交给 Agent</h2><button id="copy" type="button">复制指令</button></div>
+          <p>取得完整包后解压，把整个文件夹交给 Agent，再粘贴下面的指令。</p>
+          <div id="instruction">请读取动相（KinePhase）文件夹里的 SKILL.md，按需查阅包内资料。如果已安装，直接调用 $kinephase。写一段 12 秒无对白二维动画，雨停后，一把纸伞自己跑回失主身边。只交中文视频提示词，不生成视频。</div>
+          <div id="copied" role="status"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap"><span>动相　·　KinePhase</span><a href="https://github.com/ONENONEAI">原作者　ONENONEAI ↗</a></footer>
+</body>
+</html>
