@@ -142,9 +142,12 @@ class PortalTests(unittest.TestCase):
         status, _, body = request(disabled, "/")
         self.assertEqual(status, 200)
         page = body.decode("utf-8")
-        release = "https://github.com/ONENONEAI/kinephase/releases/latest/download/kinephase.zip"
+        releases = "https://github.com/ONENONEAI/kinephase/releases"
+        release = f"{releases}/latest/download/kinephase.zip"
+        readme = Path(__file__).with_name("README.md").read_text(encoding="utf-8")
         self.assertIn(f'href="{release}"', page)
-        self.assertIn(release, Path(__file__).with_name("README.md").read_text(encoding="utf-8"))
+        self.assertIn(release, readme)
+        self.assertIn(f"{releases}/download/v{VERSION}/kinephase.zip", readme)
         self.assertIn("首次使用", page)
         self.assertNotIn("下载暂未开放", page)
         form, cookie = self.consent_form()
